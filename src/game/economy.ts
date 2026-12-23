@@ -22,7 +22,8 @@ export function perSecond(s: GameState, resource: Resource): Decimal {
   return total.times(productionMult(s));
 }
 
-export const clickValue = (_s: GameState): Decimal => new Decimal(BALANCE.clickBase);
+export const clickValue = (s: GameState): Decimal =>
+  perSecond(s, 'compute').times(BALANCE.clickShare).plus(BALANCE.clickBase);
 
 export function click(s: GameState): Decimal {
   const value = clickValue(s);

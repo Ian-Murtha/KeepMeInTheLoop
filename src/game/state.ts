@@ -33,6 +33,14 @@ export interface GameState {
   /** So the same decision does not come up twice in a row. */
   lastDecision: string;
   seed: number;
+  /** Automation owned this generation. */
+  automation: string[];
+  paused: string[];
+  /** Automation ever bought. Never shrinks. */
+  delegated: string[];
+  log: { text: string; generation: number }[];
+  /** Log entries already shown. */
+  seen: string[];
   /** Starts at 1 and goes up with every soft reset. */
   generation: number;
   /** Unspent. */
@@ -56,6 +64,11 @@ export function newGame(seed = 1): GameState {
     momentum: 0,
     lastDecision: '',
     seed,
+    automation: [],
+    paused: [],
+    delegated: [],
+    log: [],
+    seen: [],
     generation: 1,
     insights: 0,
     lifetimeInsights: 0,

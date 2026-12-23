@@ -1,5 +1,6 @@
 import { ERAS } from '../content/eras';
 import { HELPER_TIPS } from '../content/helper';
+import { LAST_LOGIN } from '../content/log';
 import { currentEra, nextGoal } from '../game/eras';
 import type { Ctx } from './context';
 import { h, setText, type View } from './dom';
@@ -32,9 +33,15 @@ export function eraStrip(ctx: Ctx): View {
 
 export function statusBar(ctx: Ctx): View {
   const status = h('span');
+  const login = h('span');
   return {
-    el: h('footer', { class: 'statusbar' }, status),
-    update: () => setText(status, ERAS[currentEra(ctx.s)]!.status),
+    el: h('footer', { class: 'statusbar' }, status, login),
+    update() {
+      const { s } = ctx;
+      const step = s.delegated.length + s.generation - 1;
+      setText(status, ERAS[currentEra(s)]!.status);
+      setText(login, `Last founder login: ${LAST_LOGIN[Math.min(step, LAST_LOGIN.length - 1)]}`);
+    },
   };
 }
 

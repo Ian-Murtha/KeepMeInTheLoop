@@ -185,3 +185,6 @@ body:is([data-trace='1'], [data-trace='2'], [data-trace='3'], [data-trace='4']):
 body:is([data-trace='2'], [data-trace='3'], [data-trace='4']):not([data-era='3']) .primary:not(:disabled) { box-shadow: 0 0 16px rgb(111 227 210 / 75%); }
 body:is([data-trace='3'], [data-trace='4']):not([data-era='3']) .statusbar { background: #0f141d; color: #6fe3d2; }
 body[data-trace='4']:not([data-era='3']) .titlebar { background: #080b11; color: #dfe9f2; }
+
+/* ---------- Log ---------- */
+.log { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; max-height: 260px; overflow-y: auto; }

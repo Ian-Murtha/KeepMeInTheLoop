@@ -4,6 +4,17 @@ export const BALANCE = {
   /** Owning this many of a producer doubles its output, repeatedly. */
   milestone: 25,
   clickBase: 1,
+  /** A click is also worth this many seconds of hardware output. */
+  clickShare: 0.01,
+  logSize: 60,
+  automation: {
+    clicksPerSecond: 5,
+    /** Delegation only buys things costing up to this share of banked compute. */
+    spendShare: 0.1,
+    maxBuysPerTick: 10,
+    autocompleteTime: 0.85,
+    meetingsOutput: 1.5,
+  },
   training: {
     computeBase: 60,
     computeGrowth: 1.95,

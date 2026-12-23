@@ -12,7 +12,8 @@ export const runGain = (s: GameState): Decimal =>
   Decimal.pow(T.gainGrowth, s.runsDone).times(T.gainBase * (insightActive(s, 'scaling') ? BALANCE.insights.scalingGain : 1));
 export const runDuration = (s: GameState): number =>
   Math.min(T.durationMax, T.durationBase + T.durationPerRun * s.runsDone) *
-  (insightActive(s, 'transfer') ? BALANCE.insights.transferTime : 1);
+  (insightActive(s, 'transfer') ? BALANCE.insights.transferTime : 1) *
+  (s.automation.includes('autocomplete') ? BALANCE.automation.autocompleteTime : 1);
 
 export const canTrain = (s: GameState): boolean =>
   s.run === null && s.compute.gte(runComputeCost(s)) && s.data.gte(runDataCost(s));

@@ -26,6 +26,7 @@ export function ship(s: GameState): boolean {
   s.capability = fresh.capability;
   s.producers = fresh.producers;
   s.run = null;
+  if (!hasInsight(s, 'memory')) s.automation = [];
   s.runsDone = 0;
   s.winter = fresh.winter;
   s.momentum = 0;
