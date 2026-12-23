@@ -17,9 +17,9 @@ export const BALANCE = {
   },
   training: {
     computeBase: 60,
-    computeGrowth: 1.95,
+    computeGrowth: 1.85,
     dataBase: 20,
-    dataGrowth: 1.7,
+    dataGrowth: 1.63,
     gainBase: 10,
     gainGrowth: 1.3,
     durationBase: 20,

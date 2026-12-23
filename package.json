@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sim": "vite build --ssr sim/main.ts --outDir node_modules/.sim --logLevel error && node node_modules/.sim/main.js"
   },
   "dependencies": {
     "break_infinity.js": "^2.2.0"
