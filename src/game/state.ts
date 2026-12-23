@@ -33,6 +33,7 @@ export interface GameState {
   /** So the same decision does not come up twice in a row. */
   lastDecision: string;
   seed: number;
+  winter: { phase: 'none' | 'warning' | 'active'; timeLeft: number };
 }
 
 export function newGame(seed = 1): GameState {
@@ -48,5 +49,6 @@ export function newGame(seed = 1): GameState {
     momentum: 0,
     lastDecision: '',
     seed,
+    winter: { phase: 'none', timeLeft: 0 },
   };
 }

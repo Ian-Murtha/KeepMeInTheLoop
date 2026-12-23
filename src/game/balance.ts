@@ -22,6 +22,12 @@ export const BALANCE = {
     /** Seconds before another mid-generation switch. */
     switchCooldown: 300,
   },
+  winter: {
+    /** Seconds of notice. Paused while the player is away. */
+    warning: 300,
+    output: 0.25,
+    insightBonus: 1.5,
+  },
   decisions: {
     /** Runs shorter than these raise 1 or 2 decisions; anything longer raises 3. */
     shortRun: 40,

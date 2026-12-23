@@ -168,3 +168,7 @@ body[data-era='3'] .primary:not(:disabled) { box-shadow: 0 0 22px rgb(111 227 21
 .result { font-style: italic; }
 .panel .toggles { margin-bottom: 0; }
 .panel .toggle { flex: 1; }
+
+/* ---------- AI winter ---------- */
+.winter { display: grid; gap: 4px; padding: 12px 14px; margin-bottom: 14px; border-radius: var(--radius); background: #dcebf5; color: #16324a; border: 1px solid #8fb4cf; }
+.winter[data-phase='active'] { background: #16324a; color: #e4f2fc; }

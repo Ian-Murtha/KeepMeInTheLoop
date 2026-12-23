@@ -6,12 +6,13 @@ import { computePanel, trainingPanel } from './operations';
 import { procurementPanel } from './procurement';
 import { resourceBar } from './resources';
 import { stylePanel } from './stylePanel';
+import { winterBanner } from './winterBanner';
 
 export function mountApp(root: HTMLElement, ctx: Ctx): () => void {
   const title = titleBar(ctx);
   const resources = resourceBar(ctx);
   const strip = eraStrip(ctx);
-  const operations = [computePanel(ctx), trainingPanel(ctx), stylePanel(ctx), helper(ctx)];
+  const operations = [winterBanner(ctx), computePanel(ctx), trainingPanel(ctx), stylePanel(ctx), helper(ctx)];
   const procurement = procurementPanel(ctx);
   const status = statusBar(ctx);
 
