@@ -53,6 +53,14 @@ export const BALANCE = {
     founderOutput: 2.5,
     quietOutput: 1.75,
   },
+  offline: {
+    /** Seconds of absence that count. */
+    cap: 8 * 3600,
+    capExtended: 16 * 3600,
+    rate: 0.5,
+    rateImproved: 0.8,
+    maxSteps: 20000,
+  },
   decisions: {
     /** Runs shorter than these raise 1 or 2 decisions; anything longer raises 3. */
     shortRun: 40,

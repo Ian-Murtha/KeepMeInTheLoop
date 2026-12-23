@@ -188,3 +188,8 @@ body[data-trace='4']:not([data-era='3']) .titlebar { background: #080b11; color:
 
 /* ---------- Log ---------- */
 .log { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; max-height: 260px; overflow-y: auto; }
+
+/* ---------- Notices and settings ---------- */
+.notice { max-width: 1172px; margin: 14px 14px 0; padding: 12px 14px; display: grid; gap: 8px; justify-items: start; background: var(--surface); border: var(--border); border-left: 5px solid var(--accent); border-radius: var(--radius); }
+@media (min-width: 1200px) { .notice { margin-inline: auto; } }
+textarea { width: 100%; font: 12px/1.4 ui-monospace, monospace; padding: 8px; background: var(--bar-bg); color: var(--text); border: var(--border); border-radius: calc(var(--radius) * 0.5); }
