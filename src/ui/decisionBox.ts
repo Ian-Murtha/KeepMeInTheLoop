@@ -25,6 +25,8 @@ function hint(s: GameState, o: DecisionOption): string {
 
 export function decisionBox(ctx: Ctx): View {
   let shown: string | null = null;
+  let resultRun = '';
+  const runKey = () => `${ctx.s.generation}:${ctx.s.runsDone}`;
   const prompt = h('div', { class: 'row-title' });
   const options = h('div', { class: 'options' });
   const timer = h('div', { class: 'bar-fill' });
@@ -37,7 +39,7 @@ export function decisionBox(ctx: Ctx): View {
     update() {
       const { s } = ctx;
       const def = pendingDecision(s);
-      const key = def ? `${s.runsDone}:${s.run!.raised}` : null;
+      const key = def ? `${runKey()}:${s.run!.raised}` : null;
       if (key !== shown) {
         shown = key;
         options.replaceChildren();
@@ -53,6 +55,7 @@ export function decisionBox(ctx: Ctx): View {
                 if (!outcome) return;
                 setText(result, `${outcome.text} (${describe(outcome)})`);
                 result.hidden = false;
+                resultRun = runKey();
               },
             }, h('strong', { text: o.label }), h('span', { class: 'muted', text: hint(s, o) }));
             return { o, el };
@@ -60,6 +63,7 @@ export function decisionBox(ctx: Ctx): View {
           options.append(...buttons.map((b) => b.el));
         }
       }
+      if (s.run && resultRun !== runKey()) result.hidden = true;
       live.hidden = !def;
       if (!def) return;
       timer.style.width = `${(s.run!.pending!.timeLeft / BALANCE.decisions.timeout) * 100}%`;
