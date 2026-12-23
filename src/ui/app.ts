@@ -1,20 +1,29 @@
+import { currentEra } from '../game/eras';
+import { eraStrip, helper, statusBar, titleBar } from './chrome';
 import type { Ctx } from './context';
-import { h, type View } from './dom';
+import { h } from './dom';
 import { computePanel, trainingPanel } from './operations';
 import { procurementPanel } from './procurement';
 import { resourceBar } from './resources';
 
 export function mountApp(root: HTMLElement, ctx: Ctx): () => void {
+  const title = titleBar(ctx);
   const resources = resourceBar(ctx);
-  const operations = [computePanel(ctx), trainingPanel(ctx)];
+  const strip = eraStrip(ctx);
+  const operations = [computePanel(ctx), trainingPanel(ctx), helper(ctx)];
   const procurement = procurementPanel(ctx);
+  const status = statusBar(ctx);
 
   root.append(
-    h('header', { class: 'titlebar' }, h('h1', { text: 'Keep Me in the Loop' })),
-    resources.el,
+    title.el,
+    h('div', { class: 'sticky' }, resources.el, strip.el),
     h('main', { class: 'columns' }, h('div', { class: 'col-ops' }, ...operations.map((v) => v.el)), h('div', { class: 'col-tabs' }, procurement.el)),
+    status.el,
   );
 
-  const views: View[] = [resources, ...operations, procurement];
-  return () => views.forEach((v) => v.update());
+  const views = [title, resources, strip, ...operations, procurement, status];
+  return () => {
+    document.body.dataset.era = String(currentEra(ctx.s));
+    views.forEach((v) => v.update());
+  };
 }
