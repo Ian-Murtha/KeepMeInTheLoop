@@ -1,5 +1,6 @@
 import { perSecond } from './economy';
 import type { GameState } from './state';
+import { tickStyle } from './style';
 import { tickTraining } from './training';
 
 /** Advances the game by dt seconds. Pure rules: no clock, no DOM. */
@@ -7,4 +8,5 @@ export function tick(s: GameState, dt: number): void {
   s.compute = s.compute.plus(perSecond(s, 'compute').times(dt));
   s.data = s.data.plus(perSecond(s, 'data').times(dt));
   tickTraining(s, dt);
+  tickStyle(s, dt);
 }

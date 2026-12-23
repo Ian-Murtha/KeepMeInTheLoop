@@ -160,3 +160,11 @@ body[data-era='3'] .primary:not(:disabled) { box-shadow: 0 0 22px rgb(111 227 21
 .helper-face { flex: 0 0 auto; width: 22px; height: 22px; border: 4px solid var(--accent); border-radius: 50%; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- Decisions ---------- */
+.decision-slot { min-height: 1.5em; }
+.decision, .options { display: grid; gap: 8px; }
+.option { display: grid; text-align: left; gap: 2px; padding-block: 8px; }
+.result { font-style: italic; }
+.panel .toggles { margin-bottom: 0; }
+.panel .toggle { flex: 1; }

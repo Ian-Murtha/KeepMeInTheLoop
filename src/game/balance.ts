@@ -15,4 +15,18 @@ export const BALANCE = {
     durationPerRun: 6,
     durationMax: 180,
   },
+  style: {
+    handsOffOutput: 1.25,
+    momentumOutput: 1.75,
+    momentumTime: 60,
+    /** Seconds before another mid-generation switch. */
+    switchCooldown: 300,
+  },
+  decisions: {
+    /** Runs shorter than these raise 1 or 2 decisions; anything longer raises 3. */
+    shortRun: 40,
+    longRun: 80,
+    /** Seconds before an ignored decision goes away. */
+    timeout: 25,
+  },
 };

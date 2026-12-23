@@ -1,5 +1,6 @@
 import Decimal from 'break_infinity.js';
 import { BALANCE } from './balance';
+import { tickDecisions } from './decisions';
 import type { GameState } from './state';
 
 const T = BALANCE.training;
@@ -15,9 +16,11 @@ export const canTrain = (s: GameState): boolean =>
 
 export function startRun(s: GameState): boolean {
   if (!canTrain(s)) return false;
-  s.compute = s.compute.minus(runComputeCost(s));
-  s.data = s.data.minus(runDataCost(s));
-  s.run = { progress: 0, duration: runDuration(s), gain: runGain(s) };
+  const computeCost = runComputeCost(s);
+  const dataCost = runDataCost(s);
+  s.compute = s.compute.minus(computeCost);
+  s.data = s.data.minus(dataCost);
+  s.run = { progress: 0, duration: runDuration(s), gain: runGain(s), gainMult: 1, computeCost, dataCost, raised: 0, pending: null };
   return true;
 }
 
@@ -25,10 +28,11 @@ export function tickTraining(s: GameState, dt: number): void {
   if (!s.run) return;
   s.run.progress += dt / s.run.duration;
   if (s.run.progress >= 1) finishRun(s);
+  else tickDecisions(s, dt);
 }
 
 function finishRun(s: GameState): void {
-  s.capability = s.capability.plus(s.run!.gain);
+  s.capability = s.capability.plus(s.run!.gain.times(s.run!.gainMult));
   s.runsDone += 1;
   s.run = null;
 }
