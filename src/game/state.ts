@@ -33,6 +33,13 @@ export interface GameState {
   /** So the same decision does not come up twice in a row. */
   lastDecision: string;
   seed: number;
+  /** Starts at 1 and goes up with every soft reset. */
+  generation: number;
+  /** Unspent. */
+  insights: number;
+  lifetimeInsights: number;
+  /** Learned insight ids. */
+  tree: string[];
   winter: { phase: 'none' | 'warning' | 'active'; timeLeft: number };
 }
 
@@ -49,6 +56,10 @@ export function newGame(seed = 1): GameState {
     momentum: 0,
     lastDecision: '',
     seed,
+    generation: 1,
+    insights: 0,
+    lifetimeInsights: 0,
+    tree: [],
     winter: { phase: 'none', timeLeft: 0 },
   };
 }

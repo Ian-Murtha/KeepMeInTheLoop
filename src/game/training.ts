@@ -1,15 +1,18 @@
 import Decimal from 'break_infinity.js';
 import { BALANCE } from './balance';
 import { tickDecisions } from './decisions';
+import { insightActive } from './insights';
 import type { GameState } from './state';
 
 const T = BALANCE.training;
 
 export const runComputeCost = (s: GameState): Decimal => Decimal.pow(T.computeGrowth, s.runsDone).times(T.computeBase);
 export const runDataCost = (s: GameState): Decimal => Decimal.pow(T.dataGrowth, s.runsDone).times(T.dataBase);
-export const runGain = (s: GameState): Decimal => Decimal.pow(T.gainGrowth, s.runsDone).times(T.gainBase);
+export const runGain = (s: GameState): Decimal => 
+  Decimal.pow(T.gainGrowth, s.runsDone).times(T.gainBase * (insightActive(s, 'scaling') ? BALANCE.insights.scalingGain : 1));
 export const runDuration = (s: GameState): number =>
-  Math.min(T.durationMax, T.durationBase + T.durationPerRun * s.runsDone);
+  Math.min(T.durationMax, T.durationBase + T.durationPerRun * s.runsDone) *
+  (insightActive(s, 'transfer') ? BALANCE.insights.transferTime : 1);
 
 export const canTrain = (s: GameState): boolean =>
   s.run === null && s.compute.gte(runComputeCost(s)) && s.data.gte(runDataCost(s));

@@ -172,3 +172,16 @@ body[data-era='3'] .primary:not(:disabled) { box-shadow: 0 0 22px rgb(111 227 21
 /* ---------- AI winter ---------- */
 .winter { display: grid; gap: 4px; padding: 12px 14px; margin-bottom: 14px; border-radius: var(--radius); background: #dcebf5; color: #16324a; border: 1px solid #8fb4cf; }
 .winter[data-phase='active'] { background: #16324a; color: #e4f2fc; }
+
+/* ---------- Tabs ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.tab { flex: 1 1 auto; }
+.tab[aria-selected='true'] { background: var(--surface); color: var(--text); font-weight: 700; box-shadow: inset 0 -3px 0 var(--accent); }
+.badge { display: inline-block; margin-left: 6px; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--on-accent); font-size: 0.8em; }
+
+/* ---------- Traces ----------
+   Each shipped model leaves something behind in the old software. */
+body:is([data-trace='1'], [data-trace='2'], [data-trace='3'], [data-trace='4']):not([data-era='3']) .bar-fill { background: linear-gradient(90deg, var(--accent), #6fe3d2); }
+body:is([data-trace='2'], [data-trace='3'], [data-trace='4']):not([data-era='3']) .primary:not(:disabled) { box-shadow: 0 0 16px rgb(111 227 210 / 75%); }
+body:is([data-trace='3'], [data-trace='4']):not([data-era='3']) .statusbar { background: #0f141d; color: #6fe3d2; }
+body[data-trace='4']:not([data-era='3']) .titlebar { background: #080b11; color: #dfe9f2; }

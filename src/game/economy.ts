@@ -1,6 +1,7 @@
 import Decimal from 'break_infinity.js';
 import { PRODUCERS, type ProducerDef, type Resource } from '../content/producers';
 import { BALANCE } from './balance';
+import { insightActive } from './insights';
 import { productionMult } from './modifiers';
 import type { GameState } from './state';
 
@@ -17,6 +18,7 @@ export function perSecond(s: GameState, resource: Resource): Decimal {
     const count = owned(s, def);
     if (def.makes === resource && count > 0) total = total.plus(producerRate(s, def).times(count));
   }
+  if (resource === 'data' && insightActive(s, 'synthetic')) total = total.times(BALANCE.insights.syntheticData);
   return total.times(productionMult(s));
 }
 

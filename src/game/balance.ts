@@ -28,6 +28,20 @@ export const BALANCE = {
     output: 0.25,
     insightBonus: 1.5,
   },
+  insights: {
+    /** Earned for shipping exactly at the assistant threshold. */
+    base: 6,
+    /** Output bonus per lifetime Insight. */
+    outputEach: 0.04,
+    notesOutput: 2,
+    syntheticData: 2,
+    transferTime: 0.75,
+    scalingGain: 1.4,
+    gutChance: 0.1,
+    espressoTime: 2,
+    founderOutput: 2.5,
+    quietOutput: 1.75,
+  },
   decisions: {
     /** Runs shorter than these raise 1 or 2 decisions; anything longer raises 3. */
     shortRun: 40,

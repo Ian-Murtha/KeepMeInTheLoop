@@ -2,6 +2,7 @@ import type Decimal from 'break_infinity.js';
 import { DECISIONS, type DecisionDef, type DecisionOption, type Outcome } from '../content/decisions';
 import { BALANCE } from './balance';
 import { currentEra } from './eras';
+import { insightActive } from './insights';
 import { random } from './rng';
 import type { GameState, TrainingRun } from './state';
 
@@ -12,7 +13,8 @@ export const decisionsFor = (duration: number): number => (duration < D.shortRun
 export const pendingDecision = (s: GameState): DecisionDef | null =>
   DECISIONS.find((d) => d.id === s.run?.pending?.id) ?? null;
 
-export const optionChance = (_s: GameState, o: DecisionOption): number => o.chance ?? 1;
+export const optionChance = (s: GameState, o: DecisionOption): number =>
+  o.chance === undefined ? 1 : Math.min(1, o.chance + (insightActive(s, 'gut') ? BALANCE.insights.gutChance : 0));
 
 export function optionCost(run: TrainingRun, o: DecisionOption): { compute: Decimal; data: Decimal } {
   return { compute: run.computeCost.times(o.computeCost ?? 0), data: run.dataCost.times(o.dataCost ?? 0) };
@@ -54,6 +56,6 @@ export function choose(s: GameState, index: number): Outcome | null {
   run.gainMult += outcome.gain ?? 0;
   run.progress = Math.max(0, run.progress + (outcome.progress ?? 0));
   run.pending = null;
-  s.momentum = BALANCE.style.momentumTime;
+  s.momentum = BALANCE.style.momentumTime * (insightActive(s, 'espresso') ? BALANCE.insights.espressoTime : 1);
   return outcome;
 }
